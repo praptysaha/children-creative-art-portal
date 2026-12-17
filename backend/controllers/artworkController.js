@@ -1,6 +1,28 @@
 
 const Artwork = require('../models/artwork');
 const Child = require('../models/child');
+const cloudinary = require('../config/cloudinary');
+
+// Upload image to Cloudinary
+const uploadToCloudinary = (fileBuffer) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'little-creators/artworks',
+        resource_type: 'image'
+      },
+      (error, result) => {
+        if (error) {
+          return reject(error);
+        }
+
+        resolve(result);
+      }
+    );
+
+    stream.end(fileBuffer);
+  });
+};
 
 // Upload Artwork
 exports.uploadArtwork = async (req, res) => {
@@ -13,7 +35,6 @@ exports.uploadArtwork = async (req, res) => {
       });
     }
 
-    // Check whether the selected child belongs to this parent
     const child = await Child.findOne({
       _id: childId,
       parent: req.user._id
@@ -25,13 +46,16 @@ exports.uploadArtwork = async (req, res) => {
       });
     }
 
+    // Upload image to Cloudinary
+    const uploadedImage = await uploadToCloudinary(req.file.buffer);
+
     const artwork = await Artwork.create({
       parent: req.user._id,
       child: childId,
       title: title.trim(),
       description: description || '',
       category,
-      image: `/uploads/${req.file.filename}`
+      image: uploadedImage.secure_url
     });
 
     res.status(201).json({
@@ -40,6 +64,8 @@ exports.uploadArtwork = async (req, res) => {
     });
 
   } catch (error) {
+    console.error('Artwork upload error:', error);
+
     res.status(500).json({
       message: 'Unable to upload artwork.',
       error: error.message
@@ -97,7 +123,6 @@ exports.deleteArtwork = async (req, res) => {
 };
 
 
- 
 // Get All Pending Artworks (Admin Only)
 exports.getPendingArtworks = async (req, res) => {
   try {
@@ -183,7 +208,7 @@ exports.rejectArtwork = async (req, res) => {
 };
 
 
- // Get All Approved Artworks (Public Gallery)
+// Get All Approved Artworks (Public Gallery)
 exports.getApprovedArtworks = async (req, res) => {
   try {
     const artworks = await Artwork.find({

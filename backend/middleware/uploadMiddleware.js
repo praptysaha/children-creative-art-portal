@@ -1,28 +1,8 @@
 
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 
-// Create uploads folder if it does not exist
-const uploadFolder = path.join(__dirname, '../uploads');
-
-if (!fs.existsSync(uploadFolder)) {
-  fs.mkdirSync(uploadFolder, { recursive: true });
-}
-
-// Storage configuration
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadFolder);
-  },
-
-  filename: (req, file, cb) => {
-    const uniqueName =
-      Date.now() + '-' + Math.round(Math.random() * 1E9);
-
-    cb(null, uniqueName + path.extname(file.originalname).toLowerCase());
-  }
-});
+// Store uploaded images temporarily in memory
+const storage = multer.memoryStorage();
 
 // Accept image files only
 const fileFilter = (req, file, cb) => {
