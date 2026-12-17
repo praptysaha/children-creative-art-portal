@@ -4,14 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 const API_URL = 'https://little-creators-backend.onrender.com/api/artworks';
-<img
-  src={
-    artwork.image?.startsWith('http')
-      ? artwork.image
-      : `https://little-creators-backend.onrender.com${artwork.image}`
-  }
-  alt={artwork.title}
-/>
+
 
 function AdminArtworks() {
   const { token, user } = useContext(AuthContext);
@@ -136,7 +129,11 @@ function AdminArtworks() {
             {artworks.map((artwork) => (
               <div className="admin-artwork-card" key={artwork._id}>
                 <img
-                  src={`${IMAGE_URL}${artwork.image}`}
+                  src={
+                    artwork.image?.startsWith('http')
+                      ? artwork.image
+                      : `https://little-creators-backend.onrender.com${artwork.image}`
+                  }
                   alt={artwork.title}
                 />
 
