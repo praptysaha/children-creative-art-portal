@@ -22,7 +22,7 @@ function AdminDashboard() {
     const fetchDashboardData = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/dashboard',
+          'https://little-creators-backend.onrender.com/api/admin/dashboard',
           {
             method: 'GET',
             headers: {

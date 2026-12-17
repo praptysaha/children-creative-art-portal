@@ -18,7 +18,7 @@ function Community() {
     content: ''
   });
 
-  const API_URL = 'http://localhost:5000/api/community';
+  const API_URL = 'https://little-creators-backend.onrender.com/api/community';
 
   // Fetch parent's own discussion posts
   const fetchPosts = async () => {

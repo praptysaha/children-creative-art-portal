@@ -18,7 +18,7 @@ function Children() {
     bio: ''
   });
 
-  const API_URL = 'http://localhost:5000/api/children';
+  const API_URL = 'https://little-creators-backend.onrender.com/api/children';
 
   // Fetch parent's children
   const fetchChildren = async () => {

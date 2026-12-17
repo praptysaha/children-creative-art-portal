@@ -10,7 +10,7 @@ function MyArtworks() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
 
-  const API_URL = 'http://localhost:5000';
+  const API_URL = 'https://little-creators-backend.onrender.com';
 
   // Fetch parent's artworks
   const fetchArtworks = async () => {

@@ -3,8 +3,8 @@ import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
-const API_URL = 'http://localhost:5000/api/artworks';
-const IMAGE_URL = 'http://localhost:5000';
+const API_URL = 'https://little-creators-backend.onrender.com/api/artworks';
+const IMAGE_URL = 'https://little-creators-backend.onrender.com';
 
 function AdminArtworks() {
   const { token, user } = useContext(AuthContext);

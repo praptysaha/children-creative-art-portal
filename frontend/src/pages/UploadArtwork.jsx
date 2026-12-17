@@ -24,7 +24,7 @@ function UploadArtwork() {
     const fetchChildren = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/children/my-children',
+          'https://little-creators-backend.onrender.com/api/children/my-children',
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -116,7 +116,7 @@ function UploadArtwork() {
       uploadData.append('image', formData.image);
 
       const response = await fetch(
-        'http://localhost:5000/api/artworks',
+        'https://little-creators-backend.onrender.com/api/artworks',
         {
           method: 'POST',
           headers: {
