@@ -36,9 +36,10 @@ const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     const user = await User.create({
-      parentName,
+      parentName: parentName.trim(),
       email: email.toLowerCase().trim(),
-      password: hashedPassword
+      password: hashedPassword,
+      role: 'parent'
     });
 
     res.status(201).json({
@@ -60,7 +61,7 @@ const registerUser = async (req, res) => {
   }
 };
 
-// Parent Login
+// User Login
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
