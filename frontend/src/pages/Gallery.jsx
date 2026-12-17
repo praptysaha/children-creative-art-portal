@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import './Gallery.css';
 
 const API_URL = 'https://little-creators-backend.onrender.com/api/artworks/approved';
-const IMAGE_URL = 'https://little-creators-backend.onrender.com';
 
 function Gallery() {
   const [artworks, setArtworks] = useState([]);
@@ -58,7 +57,11 @@ function Gallery() {
           {artworks.map((artwork) => (
             <div className="gallery-card" key={artwork._id}>
               <img
-                src={`${IMAGE_URL}${artwork.image}`}
+                src={
+                  artwork.image?.startsWith('http')
+                    ? artwork.image
+                    : `https://little-creators-backend.onrender.com${artwork.image}`
+                }
                 alt={artwork.title}
                 className="gallery-image"
               />

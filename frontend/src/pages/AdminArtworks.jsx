@@ -4,7 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 const API_URL = 'https://little-creators-backend.onrender.com/api/artworks';
-const IMAGE_URL = 'https://little-creators-backend.onrender.com';
+<img
+  src={
+    artwork.image?.startsWith('http')
+      ? artwork.image
+      : `https://little-creators-backend.onrender.com${artwork.image}`
+  }
+  alt={artwork.title}
+/>
 
 function AdminArtworks() {
   const { token, user } = useContext(AuthContext);

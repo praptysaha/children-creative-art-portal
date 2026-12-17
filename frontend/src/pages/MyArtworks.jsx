@@ -125,7 +125,11 @@ function MyArtworks() {
               <div className="artwork-card" key={artwork._id}>
 
                 <img
-                  src={`${API_URL}${artwork.image}`}
+                  src={
+                    artwork.image?.startsWith('http')
+                      ? artwork.image
+                      : `https://little-creators-backend.onrender.com${artwork.image}`
+                  }
                   alt={artwork.title}
                   className="artwork-card-image"
                 />
